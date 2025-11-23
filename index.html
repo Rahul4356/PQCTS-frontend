@@ -6,6 +6,8 @@
     <title>QMS - Quantum Messaging System</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/idb-keyval@6/dist/umd.js"></script>
+    <!-- Application Configuration -->
+    <script src="config.js"></script>
     <style>
         /* Message Bubble Components CSS */
         :root{
@@ -748,11 +750,18 @@
             };
         }
 
-        // Configuration - Auto-detect current host
-        const currentHost = window.location.hostname === 'localhost' ? 'localhost' : window.location.hostname;
-        const API_BASE = `http://${currentHost}:4000`;
-        const WS_BASE = `ws://${currentHost}:4000`;
-        const QUANTUM_API = `http://${currentHost}:3001`;
+        // Configuration - Load from config.js
+        const CONFIG = window.PQCTS_CONFIG || {
+            api: {
+                baseUrl: 'http://localhost:4000',
+                wsUrl: 'ws://localhost:4000',
+                quantumUrl: 'http://localhost:3001'
+            }
+        };
+
+        const API_BASE = CONFIG.api.baseUrl;
+        const WS_BASE = CONFIG.api.wsUrl;
+        const QUANTUM_API = CONFIG.api.quantumUrl;
         
         // App Configuration for IST
         const APP_CONFIG = {
